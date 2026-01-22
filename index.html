@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Race Game Buddy - 2D Car Racing Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="game-header">
+            <h1>🏎️ RACE GAME BUDDY</h1>
+            <div class="game-stats">
+                <div class="stat">
+                    <span class="stat-label">Stage:</span>
+                    <span class="stat-value" id="stage">1</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Score:</span>
+                    <span class="stat-value" id="score">0</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Health:</span>
+                    <span class="stat-value health" id="health">❤️❤️❤️</span>
+                </div>
+                <button id="soundToggle" class="sound-btn" title="Toggle Sound">🔊</button>
+            </div>
+        </div>
+
+        <!-- Game World -->
+        <div class="game-world">
+            <!-- Road/Track -->
+            <div class="road">
+                <!-- Lane markers -->
+                <div class="lane-marker"></div>
+                <div class="lane-marker"></div>
+                <div class="lane-marker"></div>
+            </div>
+
+            <!-- Player Car -->
+            <div class="player-car" id="playerCar">
+                <img src="assets/PIC/PNG/Cars/car_blue_1.png" alt="Player Car" class="car-image">
+            </div>
+
+            <!-- Enemy Cars Container -->
+            <div id="enemyContainer" class="enemy-container"></div>
+
+            <!-- Collision effect -->
+            <div class="collision-effect" id="collisionEffect"></div>
+        </div>
+
+        <!-- Game Menu -->
+        <div class="game-menu" id="gameMenu">
+            <div class="menu-content">
+                <h2>🏁 RACE GAME BUDDY</h2>
+                <p>Avoid enemy cars and survive the stages!</p>
+                <button id="startBtn" class="btn btn-primary">START GAME</button>
+                <button id="instructionsBtn" class="btn btn-secondary">INSTRUCTIONS</button>
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div class="game-over-screen" id="gameOverScreen">
+            <div class="game-over-content">
+                <h2>💥 GAME OVER!</h2>
+                <p>Stage: <span id="finalStage">0</span></p>
+                <p>Score: <span id="finalScore">0</span></p>
+                <button id="restartBtn" class="btn btn-primary">PLAY AGAIN</button>
+            </div>
+        </div>
+
+        <!-- Instructions Screen -->
+        <div class="instructions-screen" id="instructionsScreen">
+            <div class="instructions-content">
+                <h2>📖 HOW TO PLAY</h2>
+                <ul>
+                    <li><strong>← →</strong> Move your car left/right</li>
+                    <li><strong>↑</strong> Accelerate</li>
+                    <li><strong>↓</strong> Brake</li>
+                    <li><strong>SPACE</strong> Nitro boost</li>
+                    <li><strong>P</strong> Pause/Resume</li>
+                    <li><strong>R</strong> Restart</li>
+                    <li><strong>Avoid</strong> enemy cars coming from top</li>
+                    <li><strong>Survive</strong> each stage to progress</li>
+                    <li><strong>3 Health</strong> - You can take 3 hits</li>
+                </ul>
+                <button id="closeInstructionsBtn" class="btn btn-primary">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

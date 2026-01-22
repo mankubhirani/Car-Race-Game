@@ -1,0 +1,358 @@
+/* ========================================
+   RACE GAME BUDDY - Styling
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1e1e2e 0%, #0f0f1e 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* ========================================
+   GAME CONTAINER
+   ======================================== */
+
+.game-container {
+    position: relative;
+    width: 400px;
+    height: 700px;
+    background: #1a1a2e;
+    border: 3px solid #00ff88;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    overflow: hidden;
+}
+
+/* ========================================
+   HEADER / STATS
+   ======================================== */
+
+.game-header {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px;
+    text-align: center;
+    border-bottom: 2px solid #00ff88;
+}
+
+.game-header h1 {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+    align-items: center;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0, 255, 136, 0.1);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.stat-label {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.stat-value {
+    color: #fff;
+    font-weight: bold;
+}
+
+.stat-value.health {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.sound-btn {
+    background: rgba(0, 255, 136, 0.2);
+    border: 1px solid #00ff88;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.sound-btn:hover {
+    background: rgba(0, 255, 136, 0.4);
+    transform: scale(1.1);
+}
+
+.sound-btn.muted {
+    background: rgba(255, 0, 0, 0.2);
+    border-color: #ff4444;
+}
+
+/* ========================================
+   GAME WORLD
+   ======================================== */
+
+.game-world {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    background: linear-gradient(180deg, #2a3f5f 0%, #1a2e4a 100%);
+    overflow: hidden;
+}
+
+/* Road/Track styling */
+.road {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
+.lane-marker {
+    position: absolute;
+    width: 2px;
+    height: 50px;
+    background: #ffff00;
+    left: 33.33%;
+    opacity: 0.5;
+    animation: scrollLanes 1s linear infinite;
+}
+
+.lane-marker:nth-child(1) {
+    left: 33.33%;
+    top: 0;
+}
+
+.lane-marker:nth-child(2) {
+    left: 33.33%;
+    top: 50px;
+    animation-delay: -0.5s;
+}
+
+.lane-marker:nth-child(3) {
+    left: 66.66%;
+    top: 0;
+}
+
+@keyframes scrollLanes {
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translateY(580px);
+    }
+}
+
+/* ========================================
+   PLAYER CAR
+   ======================================== */
+
+.player-car {
+    position: absolute;
+    width: 50px;
+    height: 70px;
+    bottom: 20px;
+    left: 175px;
+    z-index: 100;
+    transition: left 0.1s ease;
+}
+
+.car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 8px #00ff88);
+}
+
+/* ========================================
+   ENEMY CAR
+   ======================================== */
+
+.enemy-car {
+    position: absolute;
+    width: 50px;
+    height: 70px;
+    font-size: 40px;
+    text-align: center;
+    transition: left 0.05s ease;
+    filter: drop-shadow(0 0 8px #ff4444);
+}
+
+.enemy-car.collision {
+    animation: hitEffect 0.3s ease;
+}
+
+@keyframes hitEffect {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ========================================
+   COLLISION EFFECT
+   ======================================== */
+
+.collision-effect {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 0, 0, 0.5);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: 200;
+}
+
+.collision-effect.active {
+    animation: screenShake 0.3s ease;
+}
+
+@keyframes screenShake {
+    0%, 100% {
+        opacity: 0;
+        transform: translateX(0);
+    }
+    25% {
+        opacity: 0.6;
+        transform: translateX(-5px);
+    }
+    50% {
+        opacity: 0.6;
+        transform: translateX(5px);
+    }
+    75% {
+        opacity: 0.6;
+        transform: translateX(-5px);
+    }
+}
+
+/* ========================================
+   MENU / SCREENS
+   ======================================== */
+
+.game-menu,
+.game-over-screen,
+.instructions-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.menu-content,
+.game-over-content,
+.instructions-content {
+    text-align: center;
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid #00ff88;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 350px;
+}
+
+.menu-content h2,
+.game-over-content h2,
+.instructions-content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+}
+
+.menu-content p,
+.game-over-content p {
+    margin: 10px 0;
+    color: #ccc;
+}
+
+.instructions-content ul {
+    text-align: left;
+    margin: 15px 0;
+}
+
+.instructions-content li {
+    margin: 10px 0;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.instructions-content strong {
+    color: #00ff88;
+}
+
+/* Buttons */
+.btn {
+    background: #00ff88;
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    margin: 10px 5px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #00cc66;
+    transform: scale(1.05);
+}
+
+.btn-secondary {
+    background: #444;
+    color: #00ff88;
+    border: 2px solid #00ff88;
+}
+
+.btn-secondary:hover {
+    background: #555;
+    transform: scale(1.05);
+}
+
+/* Hidden state */
+.game-menu.hidden,
+.game-over-screen.hidden,
+.instructions-screen.hidden {
+    display: none;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 480px) {
+    .game-container {
+        width: 95vw;
+        height: calc(95vw * 1.75);
+        max-width: 400px;
+        max-height: 700px;
+    }
+}
