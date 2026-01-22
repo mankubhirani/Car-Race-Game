@@ -550,6 +550,9 @@ gameWorld?.addEventListener('touchmove', (e) => {
 function gameLoop() {
     if (!gameState.isRunning || gameState.isPaused) return;
 
+    // Process mobile button input
+    processMobileInput();
+
     // Update player nitro
     player.updateNitro();
 
@@ -699,10 +702,191 @@ document.getElementById('soundToggle').addEventListener('click', () => {
 });
 
 // ========================================
+// MOBILE BUTTON CONTROLS
+// ========================================
+
+const mobileControls = document.getElementById('mobileControls');
+const btnLeft = document.getElementById('btnLeft');
+const btnUp = document.getElementById('btnUp');
+const btnRight = document.getElementById('btnRight');
+const btnDown = document.getElementById('btnDown');
+const btnNitro = document.getElementById('btnNitro');
+
+// Track pressed buttons for simultaneous multi-touch support
+let pressedButtons = {
+    left: false,
+    right: false,
+    up: false,
+    down: false,
+    nitro: false
+};
+
+// Helper function to process mobile input
+function processMobileInput() {
+    if (!gameState.isRunning || gameState.isPaused) return;
+    
+    if (pressedButtons.left) player.moveLeft();
+    if (pressedButtons.right) player.moveRight();
+    if (pressedButtons.up) player.accelerate();
+    if (pressedButtons.down) player.brake();
+}
+
+// Left button
+if (btnLeft) {
+    btnLeft.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        pressedButtons.left = true;
+        btnLeft.classList.add('active');
+    });
+    btnLeft.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        pressedButtons.left = false;
+        btnLeft.classList.remove('active');
+    });
+    btnLeft.addEventListener('mousedown', () => {
+        pressedButtons.left = true;
+        btnLeft.classList.add('active');
+    });
+    btnLeft.addEventListener('mouseup', () => {
+        pressedButtons.left = false;
+        btnLeft.classList.remove('active');
+    });
+}
+
+// Right button
+if (btnRight) {
+    btnRight.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        pressedButtons.right = true;
+        btnRight.classList.add('active');
+    });
+    btnRight.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        pressedButtons.right = false;
+        btnRight.classList.remove('active');
+    });
+    btnRight.addEventListener('mousedown', () => {
+        pressedButtons.right = true;
+        btnRight.classList.add('active');
+    });
+    btnRight.addEventListener('mouseup', () => {
+        pressedButtons.right = false;
+        btnRight.classList.remove('active');
+    });
+}
+
+// Up button (Accelerate)
+if (btnUp) {
+    btnUp.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        pressedButtons.up = true;
+        btnUp.classList.add('active');
+        if (!gameState.engineSoundPlaying) {
+            soundManager.play('engine', true);
+            gameState.engineSoundPlaying = true;
+        }
+    });
+    btnUp.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        pressedButtons.up = false;
+        btnUp.classList.remove('active');
+        soundManager.stop('engine');
+        gameState.engineSoundPlaying = false;
+    });
+    btnUp.addEventListener('mousedown', () => {
+        pressedButtons.up = true;
+        btnUp.classList.add('active');
+        if (!gameState.engineSoundPlaying) {
+            soundManager.play('engine', true);
+            gameState.engineSoundPlaying = true;
+        }
+    });
+    btnUp.addEventListener('mouseup', () => {
+        pressedButtons.up = false;
+        btnUp.classList.remove('active');
+        soundManager.stop('engine');
+        gameState.engineSoundPlaying = false;
+    });
+}
+
+// Down button (Brake)
+if (btnDown) {
+    btnDown.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        pressedButtons.down = true;
+        btnDown.classList.add('active');
+    });
+    btnDown.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        pressedButtons.down = false;
+        btnDown.classList.remove('active');
+    });
+    btnDown.addEventListener('mousedown', () => {
+        pressedButtons.down = true;
+        btnDown.classList.add('active');
+    });
+    btnDown.addEventListener('mouseup', () => {
+        pressedButtons.down = false;
+        btnDown.classList.remove('active');
+    });
+}
+
+// Nitro button
+if (btnNitro) {
+    btnNitro.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        pressedButtons.nitro = true;
+        btnNitro.classList.add('active');
+        player.activateNitro();
+    });
+    btnNitro.addEventListener('touchend', (e) => {
+        e.preventDefault();
+        pressedButtons.nitro = false;
+        btnNitro.classList.remove('active');
+    });
+    btnNitro.addEventListener('mousedown', () => {
+        pressedButtons.nitro = true;
+        btnNitro.classList.add('active');
+        player.activateNitro();
+    });
+    btnNitro.addEventListener('mouseup', () => {
+        pressedButtons.nitro = false;
+        btnNitro.classList.remove('active');
+    });
+}
+
+// Integrate mobile input into game loop
+const originalGameLoop = gameLoop;
+function gameLoopWithMobileInput() {
+    if (gameState.isRunning && !gameState.isPaused) {
+        processMobileInput();
+    }
+    originalGameLoop();
+}
+
+// ========================================
+// INITIALIZE MOBILE CONTROLS VISIBILITY
+// ========================================
+
+function showMobileControls() {
+    // Show on mobile/tablet (screen width < 768px)
+    if (window.innerWidth < 768) {
+        if (mobileControls) mobileControls.classList.add('show');
+    } else {
+        if (mobileControls) mobileControls.classList.remove('show');
+    }
+}
+
+// Check on load and resize
+window.addEventListener('load', showMobileControls);
+window.addEventListener('resize', showMobileControls);
+
+// ========================================
 // INITIALIZATION
 // ========================================
 
 window.addEventListener('DOMContentLoaded', () => {
     player.init();
     updateHealthDisplay();
+    showMobileControls();
 });
